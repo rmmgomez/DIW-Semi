@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Completa — Bootstrap 6.0 Alpha</title>
+  <script type="module" src="./src/js/main.js"></script>
+</head>
+
+<body>
+  <div class="container py-5">
+
+    <!-- CABECERA Y SELECTOR DE MODO OSCURO -->
+    <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-4 mb-5 border-bottom">
+      <div>
+        <span class="badge theme-primary mb-2">v6.0.0-alpha.2</span>
+        <h1 class="h2 mb-0">Novedades de Bootstrap 6.0</h1>
+        <p class="text-body-secondary mb-0">Ejemplos interactivos para demostración en clase</p>
+      </div>
+      <button id="toggleThemeBtn" type="button" class="btn-outline theme-secondary">
+        Alternar Modo Claro / Oscuro
+      </button>
+    </header>
+
+    <!-- 1. SISTEMA DE TEMAS COMPONIBLE (.theme-*) -->
+    <section class="mb-5">
+      <h2 class="h4 mb-3">1. Sistema de Temas Componible (<code>.theme-*</code>)</h2>
+      <p class="text-body-secondary">
+        Desaparecen clases acopladas como <code>.btn-primary</code>. Ahora combinamos <strong>variante + tema</strong>,
+        o heredamos el tema desde un contenedor padre:
+      </p>
+
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <button type="button" class="btn-solid theme-primary">Solid Primary</button>
+        <button type="button" class="btn-outline theme-success">Outline Success</button>
+        <button type="button" class="btn-subtle theme-danger">Subtle Danger</button>
+        <span class="badge badge-subtle theme-warning align-self-center">Badge Warning</span>
+      </div>
+
+      <div class="p-3 border rounded-3 theme-info">
+        <p class="mb-2">Este contenedor tiene <code>.theme-info</code>. Sus hijos heredan el color automáticamente:</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn-solid">Heredo Info</button>
+          <button type="button" class="btn-outline">Yo también</button>
+          <button type="button" class="btn-solid theme-reset">Yo uso .theme-reset</button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- 2. NUEVA SINTAXIS DE PREFIJOS (prefix:class) Y GRID CON GAP -->
+    <section class="mb-5">
+      <h2 class="h4 mb-3">2. Prefijos <code>md:</code>, <code>hover:</code> y Grid con CSS <code>gap</code></h2>
+      <p class="text-body-secondary">
+        Sustitución de infijos (<code>col-md-6</code> → <code>md:col-6</code>), pseudo-estados con <code>:</code> y
+        filas sin márgenes negativos:
+      </p>
+
+      <div class="row g-3">
+        <div class="col-12 md:col-6 lg:col-4">
+          <div class="p-3 border rounded-3 bg-body-tertiary hover:opacity-75">
+            <code>col-12 md:col-6 lg:col-4</code><br>
+            <small>Pasa el ratón: <code>hover:opacity-75</code></small>
+          </div>
+        </div>
+        <div class="col-12 md:col-6 lg:col-4">
+          <div class="p-3 border rounded-3 bg-body-tertiary">
+            <code>col-12 md:col-6 lg:col-4</code><br>
+            <small>Espaciado con CSS <code>gap</code> nativo</small>
+          </div>
+        </div>
+        <div class="col-12 md:col-12 lg:col-4">
+          <div class="p-3 border rounded-3 bg-body-tertiary">
+            <code>col-12 lg:col-4</code><br>
+            <small class="d-none md:d-inline text-success">Visible desde md (<code>md:d-inline</code>)</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- 3. ACORDEÓN NATIVO CON <details> Y <summary> (0% JS) -->
+    <section class="mb-5">
+      <h2 class="h4 mb-3">3. Acordeón Nativo HTML (Sin JavaScript)</h2>
+      <p class="text-body-secondary">
+        Usa <code>&lt;details&gt;</code> y <code>&lt;summary&gt;</code>. Al compartir el atributo
+        <code>name="curso-bs6"</code>, el navegador cierra automáticamente los demás:
+      </p>
+
+      <div class="accordion theme-primary">
+        <details class="accordion-item" name="curso-bs6" open>
+          <summary class="accordion-header">¿Por qué no necesita JavaScript?</summary>
+          <div class="accordion-body">
+            El comportamiento exclusivo lo gestiona el atributo HTML <code>name</code> en etiquetas
+            <code>&lt;details&gt;</code>, y la transición suave se logra mediante CSS puro con
+            <code>interpolate-size: allow-keywords</code>.
+          </div>
+        </details>
+        <details class="accordion-item" name="curso-bs6">
+          <summary class="accordion-header">Accesibilidad integrada</summary>
+          <div class="accordion-body">
+            Al ser elementos semánticos nativos del navegador, el soporte para lectores de pantalla y teclado funciona
+            sin atributos ARIA extra.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- 4. NUEVOS CONTROLES DE FORMULARIO: OTP, COMBOBOX Y PASSWORD STRENGTH -->
+    <section class="mb-5">
+      <h2 class="h4 mb-3">4. Nuevos Controles de Formulario</h2>
+      <div class="row g-4">
+
+        <!-- OTP Input -->
+        <div class="col-12 md:col-6 lg:col-4">
+          <label class="form-label fw-semibold">Código OTP (OTP Input)</label>
+          <div class="otp otp-connected" data-bs-otp data-bs-groups="[3,3]">
+            <input type="text" class="otp-input" maxlength="6" inputmode="numeric" aria-label="Código de 6 dígitos">
+          </div>
+          <div class="form-text">Un único <code>&lt;input maxlength="6"&gt;</code> agrupado en 3+3.</div>
+        </div>
+
+        <!-- Combobox -->
+        <div class="col-12 md:col-6 lg:col-4">
+          <label class="form-label fw-semibold" for="comboFramework">Selector con búsqueda (Combobox)</label>
+          <div class="combobox" data-bs-toggle="combobox" data-bs-name="framework">
+            <input class="form-control combobox-input" id="comboFramework" placeholder="Escribe para filtrar...">
+          </div>
+          <div class="menu">
+            <button class="menu-item" type="button" data-bs-value="vite">Vite</button>
+            <button class="menu-item" type="button" data-bs-value="bs6">Bootstrap 6 Alpha</button>
+            <button class="menu-item" type="button" data-bs-value="floating">Floating UI</button>
+          </div>
+        </div>
+
+        <!-- Password Strength -->
+        <div class="col-12 lg:col-4">
+          <label for="passDemo" class="form-label fw-semibold">Seguridad de Contraseña</label>
+          <input type="password" id="passDemo" class="form-control mb-2" placeholder="Ej. ClaseBootstrap2026!">
+          <div class="strength" data-bs-strength>
+            <div class="strength-meter">
+              <div class="strength-segment"></div>
+              <div class="strength-segment"></div>
+              <div class="strength-segment"></div>
+              <div class="strength-segment"></div>
+            </div>
+            <div class="strength-text small text-body-secondary mt-1"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- 5. AVATARS, AVATAR STACK Y CHIPS -->
+    <section class="mb-5">
+      <h2 class="h4 mb-3">5. Avatars, Avatar Stack y Chips</h2>
+      <div class="row g-4 align-items-center">
+
+        <!-- Avatars -->
+        <div class="col-12 md:col-6">
+          <p class="small text-body-secondary mb-2">Iniciales, indicador de estado y pila solapada
+            (<code>.avatar-stack</code>):</p>
+          <div class="d-flex align-items-center gap-4">
+            <div class="avatar avatar-subtle theme-primary">JS</div>
+
+            <div class="avatar avatar-lg">
+              <img src="https://github.com/mdo.png" alt="Usuario" class="avatar-img">
+              <span class="avatar-status status-online" role="img" aria-label="En línea"></span>
+            </div>
+
+            <div class="avatar-stack">
+              <div class="avatar theme-primary">AL</div>
+              <div class="avatar theme-success">MR</div>
+              <div class="avatar theme-warning">CP</div>
+              <div class="avatar">+5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chips -->
+        <div class="col-12 md:col-6">
+          <p class="small text-body-secondary mb-2">Etiquetas <code>.chip</code> con estado activo y cierre:</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="chip">Chip básico</span>
+            <span class="chip theme-primary active">Filtro activo</span>
+            <span class="chip theme-success">
+              Frontend
+              <button type="button" class="chip-dismiss" aria-label="Quitar">×</button>
+            </span>
+            <span class="chip theme-danger">
+              Eliminar
+              <button type="button" class="chip-dismiss" aria-label="Quitar">×</button>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- 6. STEPPER CON CONTAINER QUERIES -->
+    <section class="mb-5">
+      <h2 class="h4 mb-3">6. Stepper (Con Container Queries)</h2>
+      <p class="text-body-secondary">
+        Usa <code>.contains-inline</code> en el padre y <code>.sm:stepper-horizontal</code> para adaptarse al ancho del
+        contenedor (no solo de la pantalla):
+      </p>
+
+      <div class="contains-inline">
+        <ol class="stepper sm:stepper-horizontal w-100">
+          <li class="stepper-item active">
+            <span class="stepper-title">Cuenta</span>
+            <span class="stepper-description">Datos básicos</span>
+          </li>
+          <li class="stepper-item active">
+            <span class="stepper-title">Perfil</span>
+            <span class="stepper-description">Configuración</span>
+          </li>
+          <li class="stepper-item">
+            <span class="stepper-title">Confirmar</span>
+            <span class="stepper-description">Revisión final</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- 7. DIALOG NATIVO (<dialog>) -->
+    <section class="mb-5">
+      <h2 class="h4 mb-3">7. Componente Dialog (Reemplaza a Modal)</h2>
+      <p class="text-body-secondary">
+        Construido sobre la etiqueta nativa <code>&lt;dialog&gt;</code> y la API <code>showModal()</code> del navegador:
+      </p>
+
+      <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#ejemploDialog">
+        Abrir Dialog Nativo
+      </button>
+
+      <dialog id="ejemploDialog" class="dialog">
+        <div class="dialog-header">
+          <h3 class="dialog-title h5 mb-0">Etiqueta &lt;dialog&gt; nativa</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Cerrar"></button>
+        </div>
+        <div class="dialog-body">
+          Este componente utiliza la API nativa <code>showModal()</code> del navegador, gestionando automáticamente la
+          capa superior (<em>top-layer</em>), el foco y el cierre con la tecla <code>Esc</code>.
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">Cerrar</button>
+          <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Entendido</button>
+        </div>
+      </dialog>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- 8. CLASE .prose Y HELPER .hover-lift -->
+    <section>
+      <h2 class="h4 mb-3">8. Clase <code>.prose</code> y Helper <code>.hover-lift</code></h2>
+      <p class="text-body-secondary">
+        Pasa el ratón por la tarjeta para ver <code>.hover-lift</code>. El texto interior no tiene clases de utilidad
+        porque <code>.prose</code> da formato automático al HTML semántico:
+      </p>
+
+      <div class="card p-4 hover-lift">
+        <article class="prose">
+          <h3>Artículo limpio sin clases en sus etiquetas</h3>
+          <p>Este párrafo, la cita inferior y la lista reciben márgenes, tamaños y alturas de línea automáticas gracias
+            a la clase envolvente <code>.prose</code>.</p>
+          <blockquote>"Bootstrap 6 tiene las características nativas de CSS moderno y reduce la dependencia de
+            JavaScript."</blockquote>
+          <ul>
+            <li>Ideal para renderizar contenido proveniente de Markdown o de un CMS.</li>
+            <li>Puedes excluir un bloque interno usando la clase <code>.not-prose</code>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </div>
+</body>
+
+</html>
