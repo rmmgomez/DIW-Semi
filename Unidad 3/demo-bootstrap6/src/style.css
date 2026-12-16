@@ -1,0 +1,3 @@
+/* Importación exclusiva de Bootstrap 6 y Bootstrap Icons (sin CSS propio) */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.min.css";
